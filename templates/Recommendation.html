@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurant Recommender</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+        }
+        .sidebar {
+            width: 220px;
+            background-color: #575757;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            padding-top: 30px;
+        }
+        .sidebar a {
+            display: block;
+            padding: 15px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .sidebar a:hover {
+            background-color: #575757;
+        }
+        .container {
+            margin-left: 240px;
+            padding: 30px;
+            background-color: #f2f2f2;
+        }
+        .content-box {
+            max-width: 700px;
+            margin: auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px lightgray;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        form label {
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 8px;
+            margin-bottom: 15px;
+        }
+        .checkbox-inline {
+            display: flex;
+            align-items: center;
+        }
+        .checkbox-inline input {
+            margin-right: 10px;
+        }
+        input[type="submit"] {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+        .result-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+        .result-table th, .result-table td {
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+        .result-table th {
+            background-color: #007BFF;
+            color: white;
+        }
+        .checkbox-container {
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .checkbox-inline {
+            display: flex;
+            align-items: left;
+            font-weight: normal;
+            gap: 10px;
+        }
+        #booking, #delivery {
+            margin-left: 10px;
+            width: auto;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <a href="/">Predict Rating</a>
+        <a href="/recommend">Get Recommendations</a>
+        <a href="/classify">Cuisine Classifier</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="content-box">
+            <h2>Restaurant Recommendation System</h2>
+
+            <form method="POST" action="/recommend">
+                <label for="mode">Recommendation Mode:</label>
+                <select name="mode" required onchange="toggleFields(this.value)">
+                    <option value="name">By Restaurant Name</option>
+                    <option value="preference">By Preferences</option>
+                </select>
+
+                <div id="name_fields">
+                    <label for="restaurant">Select Restaurant:</label>
+                    <select name="restaurant">
+                        {% for name in restaurants %}
+                        <option value="{{ name }}">{{ name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div id="preference_fields" style="display: none;">
+                    <label for="cuisine">Preferred Cuisines:</label>
+                    <input type="text" name="cuisine" placeholder="e.g., Chinese, Italian">
+
+                    <label for="city">Preferred City:</label>
+                    <input type="text" name="city" placeholder="e.g., Surat">
+
+                    <div class="checkbox-inline">
+                        <input type="checkbox" name="delivery" id="delivery">
+                        <label for="delivery">Has Online Delivery</label>
+                    </div>
+
+                    <div class="checkbox-inline">
+                        <input type="checkbox" name="booking" id="booking">
+                        <label for="booking">Has Table Booking</label>
+                    </div>
+                </div>
+
+                <input type="submit" value="Get Recommendations">
+            </form>
+
+            {% if recommendations %}
+            <h3>Top Recommendations:</h3>
+            <table class="result-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Cuisines</th>
+                        <th>City</th>
+                        <th>Rating</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in recommendations %}
+                    <tr>
+                        <td>{{ r['Restaurant Name'] }}</td>
+                        <td>{{ r['Cuisines'] }}</td>
+                        <td>{{ r['City'] }}</td>
+                        <td>{{ r['Aggregate rating'] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        function toggleFields(value) {
+            document.getElementById("name_fields").style.display = value === "name" ? "block" : "none";
+            document.getElementById("preference_fields").style.display = value === "preference" ? "block" : "none";
+        }
+    </script>
+
+</body>
+</html>

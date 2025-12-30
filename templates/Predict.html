@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurant Rating Predictor</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 220px;
+            background-color: #333;
+            color: white;
+            height: 100vh;
+            padding-top: 30px;
+            position: fixed;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background-color: #575757;
+        }
+
+        .container {
+            margin-left: 240px; /* space for sidebar */
+            background: #fff;
+            padding: 20px;
+            width: calc(100% - 290px); /* full width minus sidebar and margin */
+            margin-top: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+            box-sizing: border-box;
+        }
+
+        input, select {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 1em;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 20px;
+            background-color: #2e86de;
+            color: white;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1em;
+            border-radius: 5px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .result {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 1.2em;
+        }
+
+        label {
+            margin-top: 15px;
+            display: block;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <a href="/">Rating Predictor</a>
+        <a href="/recommend">Recommendation System</a>
+        <a href="/classify">Cuisine Classifier</a>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <h2>Predict Restaurant Rating</h2>
+        <form method="POST" action="/predict">
+            <label>Restaurant Name</label>
+            <input type="text" name="restaurant" placeholder="Enter Restaurant Name" required>
+
+            <label>Votes</label>
+            <input type="number" name="votes" required>
+
+            <label>Cost (in USD)</label>
+            <input type="number" name="cost" step="0.01" required>
+
+            <label>Has Table Booking?</label>
+            <select name="table_booking">
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+
+            <label>Has Online Delivery?</label>
+            <select name="online_delivery">
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+
+            <label>Is Delivering Now?</label>
+            <select name="is_delivering_now">
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+
+            <label>Price Range</label>
+            <select name="price_range">
+                <option value="1">1 (Budget)</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4 (Premium)</option>
+            </select>
+
+            <button type="submit">Predict Rating</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            <strong>Predicted Aggregate Rating: {{ prediction }}</strong>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

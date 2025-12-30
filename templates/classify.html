@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cuisine Category Classifier</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 220px;
+            background-color: #333;
+            color: white;
+            height: 100vh;
+            padding-top: 30px;
+            position: fixed;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background-color: #575757;
+        }
+
+        .container {
+            margin-left: 240px;
+            background: #fff;
+            padding: 20px;
+            width: calc(100% - 290px);
+            margin-top: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+            box-sizing: border-box;
+        }
+
+        input, select {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 1em;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 20px;
+            background-color: #2e86de;
+            color: white;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1em;
+            border-radius: 5px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .result {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 1.2em;
+        }
+
+        label {
+            margin-top: 15px;
+            display: block;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <a href="/">Rating Predictor</a>
+        <a href="/recommend">Recommendation System</a>
+        <a href="/classify">Cuisine Classifier</a>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <h2>Cuisine Category Classifier</h2>
+        <form method="POST" action="/classify">
+            <label>Cuisines Text</label>
+            <input type="text" name="cuisine_text" placeholder="e.g. Indian, Chinese, BBQ" required>
+
+            <label>Aggregate Rating</label>
+            <input type="number" name="rating" step="0.1" min="0" max="5" required>
+
+            <label>Votes</label>
+            <input type="number" name="votes" required>
+
+            <button type="submit">Classify</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            <strong>Predicted Category: {{ prediction }}</strong>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
